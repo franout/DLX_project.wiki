@@ -2,8 +2,7 @@ A Top down view of the architecture
 ===================================
 
 Every Digital System is always divided in two big blocks, as it can be
-also observed in Figure
-<a href="#fig:dlxarch" data-reference-type="ref" data-reference="fig:dlxarch">1.1</a>:
+also observed in Figure:
 
 -   Control Unit, it is the brain of the processor and it is in charge
     of handling the synchronization between stages asserting the proper
@@ -13,13 +12,17 @@ also observed in Figure
     5 functional units (meaning that it is a 5 stage pipeline processor)
     that perform data processing operations on data.
 
+<p align="center">
 <figure>
-<img src="./chapters/figures/dlx_top.png" id="fig:dlxarch" alt="DLX top level entity" /><figcaption aria-hidden="true">DLX top level entity</figcaption>
+<img src="https://github.com/franout/DLX_project/blob/master/report/chapters/figures/dlx_top.png" id="fig:dlxarch" alt="DLX top level entity" /><figcaption aria-hidden="true">DLX top level entity</figcaption>
 </figure>
+</p>
+
+
+
 
 Notice that the clock and reset signal are routed to every unit
 (interconnections missing in Figure
-<a href="#fig:dlxarch" data-reference-type="ref" data-reference="fig:dlxarch">1.1</a>
 for increasing readability). Moreover, the debug signals are present
 only for simulation purposes, they are removed during the synthesis by
 means of synthesis pragma.
@@ -52,12 +55,15 @@ operands.
 Datapath
 ========
 
-The datapath of the DLX is composed by 5 stages, as in Figure
-<a href="#fig:dp" data-reference-type="ref" data-reference="fig:dp">1</a>:
+The datapath of the DLX is composed by 5 stages, as in Figure:
 
+
+
+<p align="center">
 <figure>
-<img src="./chapters/figures/datapath.png" id="fig:dp" alt="Datapath " /><figcaption aria-hidden="true">Datapath </figcaption>
+<img src="https://github.com/franout/DLX_project/blob/master/report/chapters/figures/datapath.png" id="fig:dp" alt="Datapath " /><figcaption aria-hidden="true">Datapath </figcaption>
 </figure>
+</p>
 
 -   Fetch Stage: it uses as address for instruction memory the value of
     the PC, while the data(instruction) coming from the memory are saved
@@ -92,8 +98,7 @@ Moreover, the green registers between each stage (i.e. IF/ID, ID/IE,
 IE/IM and IM/IWB) are registers used for synchronization purposes of
 values[1], for example the register index for writing back into the
 register file need to be delayed by 3 clock cycles (it is needed in the
-write back stage). Nevertheless, the logical view of Figure
-<a href="#fig:dp" data-reference-type="ref" data-reference="fig:dp">1</a>,
+write back stage). Nevertheless, the logical view of Figure,
 they are actually implemented in the right stage (if not shown
 otherwise, such as for the A and B registers).
 
@@ -102,19 +107,22 @@ ALU Multiplier
 
 Another important aspect of the ALU is the integer multiplier.  
 It is based on the Booth’s multiplier developed during the lab as in
-Figure
-<a href="#fig:alumula" data-reference-type="ref" data-reference="fig:alumula">1</a>.
+Figure.
 
+<p align="center">
 <figure>
-<img src="./chapters/figures/mult.PNG" id="fig:alumula" style="height:6cm" alt="Booth’s multiplier" /><figcaption aria-hidden="true">Booth’s multiplier</figcaption>
+<img src="https://github.com/franout/DLX_project/blob/master/report/chapters/figures/mult.PNG" id="fig:alumula" style="height:6cm" alt="Booth’s multiplier" /><figcaption aria-hidden="true">Booth’s multiplier</figcaption>
 </figure>
+</p>
 
+
+<p align="center">
 <figure>
-<img src="./chapters/figures/mult_pip.PNG" id="fig:alumulb" style="height:6cm" alt="Pipelined Booth’s multiplier" /><figcaption aria-hidden="true">Pipelined Booth’s multiplier</figcaption>
+<img src="https://github.com/franout/DLX_project/blob/master/report/chapters/figures/mult_pip.PNG" id="fig:alumulb" style="height:6cm" alt="Pipelined Booth’s multiplier" /><figcaption aria-hidden="true">Pipelined Booth’s multiplier</figcaption>
 </figure>
+</p>
 
-As it can be seen from Figure
-<a href="#fig:alumulb" data-reference-type="ref" data-reference="fig:alumulb">2</a>[1],
+As it can be seen from Figure,
 the previously developed unit has been enhanced pipelining it in order
 to have an 8 stage (6 inside the multiplier and 2 outside the unit, the
 A and B register and the ALU output register) multiplier, reducing the
@@ -124,8 +132,7 @@ execute in parallel up to 8 multiplication, one after the other without
 any data hazards and with a proper control unit to handle the specific
 situation.  
 Moreover, the compiler script has been also modified for adding the
-integer multiplication and the assigned opcode can be seen in Appendix
-<a href="#appendix8" data-reference-type="ref" data-reference="appendix8">[appendix8]</a>.
+integer multiplication with the proper opcode
 
 [1] The Figure represents a 8-bit multiplier. However, the approach is
 the same, only the internal stages of the multiplier have been
