@@ -1,8 +1,7 @@
 Synthesis
 =========
 
-The synthesis of the design has been achieved by a script (see Appendix
-<a href="#appendix11" data-reference-type="ref" data-reference="appendix11">[appendix11]</a>)
+The synthesis of the design has been achieved by a script
 which contains also the proposed synthesis algorithms. In addition, the
 script is also in charge of adjusting the environment variables and
 folders needed for the synthesis and later for the physical design
@@ -30,26 +29,28 @@ Results
 
 The results in terms of area, latency and area are collected and
 presented as graphs.  
-As first design space, the latency-area graph can be seen in Figure
-<a href="#fig:lat_area" data-reference-type="ref" data-reference="fig:lat_area">1.1</a>:
+As first design space, the latency-area graph can be seen in Figure:
 
+
+<p align="center">
 <figure>
-<embed src="./chapters/files/latency_area.pdf" id="fig:lat_area" /><figcaption aria-hidden="true">Design space: Area vs Latency</figcaption>
+<embed src="https://github.com/franout/DLX_project/blob/master/report/chapters/files/latency_area.pdf" id="fig:lat_area" /><figcaption aria-hidden="true">Design space: Area vs Latency</figcaption>
 </figure>
-
+</p>
   
 In this design space, the best design is the one synthesized with a
 clock frequency greater than the 20% of the non-constrained design
 frequency and without no constraints on the area.  
 Moreover, a further extension of the previous design space may be the
 power consumption (where also constrains can be added). In Figure
-<a href="#fig:area_power_latency" data-reference-type="ref" data-reference="fig:area_power_latency">1.2</a>
 it is presented the power consumption of the constraints on area and
 latency.
 
+<p align="center">
 <figure>
-<img src="./chapters/files/latency_area_power.png" id="fig:area_power_latency" alt="Design space: Area vs Latency vs Power" /><figcaption aria-hidden="true">Design space: Area vs Latency vs Power</figcaption>
+<img src="https://github.com/franout/DLX_project/blob/master/report/chapters/files/latency_area_power.png" id="fig:area_power_latency" alt="Design space: Area vs Latency vs Power" /><figcaption aria-hidden="true">Design space: Area vs Latency vs Power</figcaption>
 </figure>
+</p>
 
 An as best design, it is still the one synthesized with 20% more of
 frequency. This result is probably due to the synthesis strategies and
